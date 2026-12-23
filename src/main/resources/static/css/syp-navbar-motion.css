@@ -254,3 +254,19 @@
  .marketplace-nav .syp-wave-left{border-left-width:3.5px}
  .marketplace-nav .syp-wave-right{border-right-width:3.5px}
 }
+/* Trazo luminoso sobre el contorno de las etiquetas. */
+.marketplace-nav .syp-label-outlines{
+ position:absolute;inset:0;width:100%;height:100%;
+ pointer-events:none;overflow:hidden;z-index:2;
+}
+.syp-label-outlines rect{fill:none;vector-effect:non-scaling-stroke}
+.syp-outline-base{stroke:#e8a94e;stroke-width:1.4;opacity:.48}
+.syp-outline-trace{
+ stroke:#ffb636;stroke-width:2.7;stroke-linecap:round;
+ stroke-dasharray:19 81;filter:drop-shadow(0 0 3px #f38b42);
+ animation:syp-outline-travel 4.8s linear infinite;
+}
+@keyframes syp-outline-travel{from{stroke-dashoffset:0}to{stroke-dashoffset:-100}}
+@media(prefers-reduced-motion:reduce),print{
+ .marketplace-nav .syp-label-outlines{display:none}
+}
