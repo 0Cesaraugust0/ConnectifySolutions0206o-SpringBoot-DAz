@@ -204,3 +204,12 @@
 @media(prefers-reduced-motion:reduce){
  .marketplace-nav::before,.marketplace-nav .syp-navbar-mark{animation:none!important;opacity:1}
 }
+/* Tono cálido suave para conservar la lectura de la navegación. */
+.marketplace-nav .syp-sound-waves{opacity:.48}
+.marketplace-nav .syp-wave{
+ filter:drop-shadow(0 0 2px #e8ab6755);
+}
+.syp-wave-left{border-left-color:#d89b55}
+.syp-wave-right{border-right-color:#d89b55}
+.syp-wave:nth-child(2),.syp-wave:nth-child(5){border-color:#d98978}
+.syp-wave:nth-child(3),.syp-wave:nth-child(6){border-color:#dfbf7f}
