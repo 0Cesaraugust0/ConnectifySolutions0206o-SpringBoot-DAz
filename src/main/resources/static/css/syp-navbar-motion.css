@@ -1,0 +1,115 @@
+/* SYP integrado en el espacio libre de la barra. */
+.marketplace-nav .syp-navbar-projection{
+ position:relative;isolation:isolate;display:grid;place-items:center;
+ flex:1 1 110px;min-width:50px;max-width:300px;height:44px;
+ margin-inline:auto;overflow:hidden;pointer-events:none;
+}
+.marketplace-nav .peru-intro-trigger{margin-right:0}
+.marketplace-nav .syp-navbar-stage{
+ position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;
+ border-radius:9px;
+ background:linear-gradient(110deg,#e8f3f3,#c9e6e8 28%,#f4f8f4 52%,#d0e7e8 76%,#e8f2f1);
+ box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 #bca56b99;
+ animation:syp-projection-cycle 11s ease-in-out infinite;
+}
+.syp-navbar-stage::after{
+ content:"";position:absolute;inset:4px 9%;pointer-events:none;
+ border-top:1px solid #b69a5966;border-bottom:1px solid #b69a5944;
+ mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent);
+}
+.syp-beam{
+ position:absolute;bottom:-65%;height:230%;width:38%;
+ background:radial-gradient(ellipse at 50% 100%,#fff,#ffffffb0 8%,#e7ffff66 30%,transparent 70%);
+ filter:blur(8px);transform-origin:50% 100%;
+}
+.syp-beam-left{left:0;animation:syp-left 11s ease-in-out infinite}
+.syp-beam-right{right:0;animation:syp-right 11s ease-in-out infinite}
+.marketplace-nav .syp-navbar-mark{
+ position:relative;display:grid;place-items:center;width:clamp(46px,7vw,108px);
+ height:34px;color:#174d59;pointer-events:none;
+ animation:syp-mark 11s cubic-bezier(.2,.7,.25,1) infinite;
+}
+.syp-navbar-mark svg{width:100%;height:100%;filter:drop-shadow(0 1px 0 #fff) drop-shadow(0 2px 3px #275c6433)}
+.syp-navbar-mark .syp-play{fill:#b48a43}
+.syp-glint{stroke:#fff9db;stroke-dasharray:40 240;animation:syp-glint 11s ease-in-out infinite}
+@keyframes syp-projection-cycle{0%,100%{opacity:0}10%,43%{opacity:1}57%,98%{opacity:0}}
+@keyframes syp-mark{0%,3%{opacity:0;transform:translateY(12px) scale(.9)}25%,43%{opacity:1;transform:none}57%,100%{opacity:0;transform:translateY(-5px)}}
+@keyframes syp-glint{0%,23%{opacity:0;stroke-dashoffset:280}29%{opacity:.85}43%,100%{opacity:0;stroke-dashoffset:0}}
+@keyframes syp-left{0%,100%{transform:rotate(15deg)}20%{transform:rotate(28deg)}44%{transform:rotate(4deg)}}
+@keyframes syp-right{0%,100%{transform:rotate(-15deg)}24%{transform:rotate(-4deg)}44%{transform:rotate(-28deg)}}
+@media(max-width:760px){
+ .marketplace-nav .syp-navbar-projection{flex:0 0 48px;height:28px}
+ .marketplace-nav .syp-navbar-mark{width:40px;height:24px}
+}
+@media(max-width:520px){
+ .marketplace-compact .marketplace-nav .mobile-peru-intro-trigger{flex:0 0 36px;width:36px;padding:2px}
+ .marketplace-compact .marketplace-nav .mobile-peru-intro-trigger span{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .marketplace-nav .syp-navbar-stage,.syp-beam,.marketplace-nav .syp-navbar-mark,.syp-glint{animation:none!important}
+ .marketplace-nav .syp-navbar-stage{opacity:1}
+ .marketplace-nav .syp-navbar-mark{opacity:1}
+}
+@media print{.marketplace-nav .syp-navbar-projection{display:none}}
+
+/* Proyección de ancho completo con navegación permanente. */
+.marketplace-nav{isolation:isolate}
+.marketplace-nav::before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:linear-gradient(110deg,#edf6f5b8 0%,#b8e3e8b8 25%,#f6faf1cf 50%,#c7e9edb8 75%,#eef6f4b8 100%);
+ background-size:180% 100%;
+ box-shadow:inset 0 1px 0 #ffffffdf,inset 0 -1px 0 #b69a5977;
+ animation:syp-wide-projection 11s ease-in-out infinite;
+}
+.marketplace-nav .syp-navbar-projection{max-width:360px}
+.marketplace-nav .syp-navbar-stage{display:none}
+.marketplace-nav .syp-navbar-mark{width:clamp(55px,8vw,120px);height:38px}
+@keyframes syp-wide-projection{
+ 0%,100%{opacity:0;background-position:0% 50%}
+ 12%{opacity:1;background-position:20% 50%}
+ 43%{opacity:1;background-position:80% 50%}
+ 57%,98%{opacity:0;background-position:100% 50%}
+}
+@media(max-width:760px){.marketplace-nav .syp-navbar-mark{width:40px;height:24px}}
+@media(prefers-reduced-motion:reduce){.marketplace-nav::before{animation:none;opacity:1}}
+@media print{.marketplace-nav::before{display:none}}
+
+/* Versión 07 cromática · ascenso orgánico */
+.marketplace-nav::before{
+ background:linear-gradient(105deg,#58d6e85e 0%,#89e9e99c 18%,#d3a6f47d 39%,#ffb5d778 59%,#8fbcf186 79%,#62e4df68 100%);
+ background-size:220% 100%;
+ animation:syp-color-flow 11s ease-in-out infinite;
+}
+.marketplace-nav .syp-navbar-projection{flex:1 1 135px;min-width:78px;max-width:210px;height:56px}
+.marketplace-nav .syp-navbar-mark{
+ width:clamp(78px,11vw,166px);height:52px;color:#fff;
+ animation:syp-rise-color 11s cubic-bezier(.18,.72,.25,1) infinite;
+}
+.syp-navbar-mark .syp-letters{fill:url(#sypColorMetal)}
+.syp-navbar-mark svg{filter:drop-shadow(0 2px 2px #344d9770) drop-shadow(0 0 7px #6de6ff80)}
+.syp-navbar-mark .syp-play{fill:#fff6c8}
+.syp-glint{stroke:#fff;stroke-width:3}
+@keyframes syp-color-flow{
+ 0%,100%{opacity:0;background-position:0% 50%}
+ 11%{opacity:1;background-position:15% 50%}
+ 43%{opacity:1;background-position:75% 50%}
+ 57%,98%{opacity:0;background-position:100% 50%}
+}
+@keyframes syp-rise-color{
+ 0%,3%{opacity:0;transform:translateY(105%) scale(.86)}
+ 24%{opacity:1;transform:translateY(-5%) scale(1.04)}
+ 33%,43%{opacity:1;transform:translateY(0) scale(1)}
+ 57%,100%{opacity:0;transform:translateY(-20%) scale(.98)}
+}
+@media(max-width:760px){
+ .marketplace-nav .syp-navbar-projection{flex:0 0 54px;min-width:54px;height:34px}
+ .marketplace-nav .syp-navbar-mark{width:52px;height:32px}
+}
+@media(prefers-reduced-motion:reduce){
+ .marketplace-nav::before,.marketplace-nav .syp-navbar-mark{animation:none!important;opacity:1}
+}
+
+/* El logotipo conserva sus proporciones dentro del espacio disponible. */
+@media(min-width:761px){
+ .marketplace-nav .syp-navbar-mark{width:100%;max-width:166px}
+}

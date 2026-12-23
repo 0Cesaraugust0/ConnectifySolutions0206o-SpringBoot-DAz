@@ -15,6 +15,7 @@
     <link rel="stylesheet" th:href="@{/css/launch-welcome.css(v='2')}">
     <link rel="stylesheet" th:href="@{/css/marketplace-visits.css(v='1')}">
     <link rel="stylesheet" th:href="@{/css/peru-inka-intro.css(v='10')}">
+    <link rel="stylesheet" th:href="@{/css/syp-navbar-motion.css(v='5')}">
 </head>
 <body class="marketplace-compact">
 <header class="navbar marketplace-nav">
@@ -50,6 +51,20 @@
         <img th:src="@{/images/peru/peru-inka-intro.jpg}" alt="" width="34" height="34">
         <span><small>INKA · MACHU PICCHU</small><strong>Espíritu del Perú</strong></span>
     </button>
+    <span class="syp-navbar-projection" aria-hidden="true">
+    <span class="syp-navbar-stage" aria-hidden="true"><span class="syp-beam syp-beam-left"></span><span class="syp-beam syp-beam-right"></span></span>
+    <span class="syp-navbar-mark" aria-hidden="true">
+        <svg viewBox="0 0 260 102" focusable="false"><defs><linearGradient id="sypColorMetal" x1="0%" y1="80%" x2="100%" y2="15%"><stop stop-color="#12bce7"/><stop offset=".34" stop-color="#6b6af2"/><stop offset=".64" stop-color="#e157ba"/><stop offset="1" stop-color="#ffc66b"/></linearGradient></defs>
+            <g class="syp-letters" fill="currentColor">
+                <path d="M29 13H91L85 30H41L37 40H70Q88 40 81 58L75 74Q70 86 52 86H4L10 69H51Q56 69 58 62L60 57H27Q9 57 15 40L20 27Q25 13 29 13Z"/>
+                <path d="M91 13H114L131 42L157 13H183L139 61L129 86H108L119 58Z"/>
+                <path fill-rule="evenodd" d="M188 13H230Q252 13 247 33L241 51Q236 67 215 67H193L185 86H163ZM204 30L197 49H217Q224 49 226 41L228 35Q229 30 222 30Z"/>
+            </g>
+            <path class="syp-play" d="M210 33L222 39L206 47Z" fill="#08718d"/>
+            <path class="syp-glint" d="M12 94H247" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+    </span>
+    </span>
     <button class="marketplace-menu-toggle" type="button" aria-expanded="false" aria-controls="marketplacePrimaryNav" data-marketplace-menu>
         <span aria-hidden="true"></span><span class="sr-only">Abrir menú</span>
     </button>
