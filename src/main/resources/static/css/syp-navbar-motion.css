@@ -213,3 +213,37 @@
 .syp-wave-right{border-right-color:#d89b55}
 .syp-wave:nth-child(2),.syp-wave:nth-child(5){border-color:#d98978}
 .syp-wave:nth-child(3),.syp-wave:nth-child(6){border-color:#dfbf7f}
+/* Movimiento pausado y uniforme. */
+.marketplace-nav::before{
+ animation:syp-flow-continuous 18s linear infinite alternate;
+}
+.marketplace-nav .syp-navbar-mark{
+ animation:syp-mark-breathe 7s ease-in-out infinite;
+}
+@keyframes syp-mark-breathe{
+ 0%,100%{transform:scale(1);opacity:1}
+ 50%{transform:scale(1.008);opacity:1}
+}
+.syp-wave-left,.syp-wave-right{animation-duration:6.6s;animation-timing-function:linear}
+.syp-wave:nth-child(1),.syp-wave:nth-child(4){animation-delay:-4.4s}
+.syp-wave:nth-child(2),.syp-wave:nth-child(5){animation-delay:-2.2s}
+.syp-wave:nth-child(3),.syp-wave:nth-child(6){animation-delay:0s}
+@keyframes syp-warm-left{
+ 0%{opacity:0;transform:translate(0,-50%) scale(.78)}
+ 9%{opacity:.55}
+ 20%{opacity:1}
+ 48%{opacity:.95;transform:translate(calc(var(--syp-wave-left,-45vw) * .48),-50%) scale(1.04)}
+ 76%{opacity:.4}
+ 100%{opacity:0;transform:translate(var(--syp-wave-left,-45vw),-50%) scale(1.18)}
+}
+@keyframes syp-warm-right{
+ 0%{opacity:0;transform:translate(0,-50%) scale(.78)}
+ 9%{opacity:.55}
+ 20%{opacity:1}
+ 48%{opacity:.95;transform:translate(calc(var(--syp-wave-right,45vw) * .48),-50%) scale(1.04)}
+ 76%{opacity:.4}
+ 100%{opacity:0;transform:translate(var(--syp-wave-right,45vw),-50%) scale(1.18)}
+}
+@media(prefers-reduced-motion:reduce){
+ .marketplace-nav::before,.marketplace-nav .syp-navbar-mark{animation:none!important;opacity:1}
+}
