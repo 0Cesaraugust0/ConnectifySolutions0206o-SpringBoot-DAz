@@ -247,3 +247,10 @@
 @media(prefers-reduced-motion:reduce){
  .marketplace-nav::before,.marketplace-nav .syp-navbar-mark{animation:none!important;opacity:1}
 }
+/* Mayor presencia con contraste moderado. */
+.marketplace-nav .syp-sound-waves{opacity:.67}
+.marketplace-nav .syp-wave{filter:drop-shadow(0 0 2px #e6a05666)}
+@media(min-width:761px){
+ .marketplace-nav .syp-wave-left{border-left-width:3.5px}
+ .marketplace-nav .syp-wave-right{border-right-width:3.5px}
+}
